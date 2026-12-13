@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "echarts": "^6.1.0",
+    "lucide": "^1.91.0"
+  },
+  "name": "prism-bi"
+}

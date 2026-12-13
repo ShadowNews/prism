@@ -1,0 +1,152 @@
+/* Type and control sizes used across all three reports */
+body{font-size:1rem;font-weight:500;line-height:1.45}
+h1{font-size:clamp(1.7rem,2.1vw,2.1rem);letter-spacing:-.025em}
+h2,.chart h2{font-size:1.1875rem;line-height:1.32}
+h3,.insight h3{font-size:1.0625rem}
+h4{font-size:.8125rem;color:var(--muted)}
+small,pre,footer,.search-result{font-size:.875rem}
+a,button,input,summary{touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside .brand{height:80px}
+aside button,.pinned button{font-size:1rem;font-weight:600;gap:12px;padding:13px 12px;color:var(--secondary-text)}
+aside button svg{width:21px;height:21px}
+aside .foot{padding-bottom:12px}
+aside button.active,.filter{color:var(--active);background:var(--soft)}
+/* Shared report controls */
+#content{container:report / inline-size}
+.heading{display:flex;flex-direction:column}
+.page-title,.tools,.filters,.report-actions{display:flex;align-items:center;gap:10px}
+.page-title{gap:14px}
+#open-menu{display:none}
+#period{display:contents}
+.report-actions{margin-left:auto;gap:4px}
+.tools button,#open-menu{border:0;box-shadow:none;border-radius:10px;min-height:44px;font-size:1rem;line-height:1.26;font-weight:600;white-space:nowrap}
+.tools .select{justify-content:space-between;padding:0 12px;gap:12px}
+.tools .select svg{position:static}
+.tools .source{color:var(--active);font-weight:700}
+.report-actions button,#open-menu{padding:0 12px;color:var(--secondary-text)}
+.report-actions .audit,#open-menu{color:var(--active);background:var(--soft)}
+.report-actions button:hover,#open-menu:hover{background:var(--hover);color:var(--active)}
+.tools .primary,.tools .secondary{padding:0 18px;font-weight:700}
+.report-actions .demo-start{background:var(--blue-button);color:var(--paper);font-weight:700}
+.report-actions .demo-start:hover{background:var(--blue-hover);color:var(--paper)}
+@container report (min-width:1410px){
+  .heading{flex-direction:row;align-items:center;gap:24px}
+  .tools{flex:1}
+}
+@container report (max-width:1120px){
+  .tools,.filters{gap:6px}
+  .tools button{font-size:.9375rem}
+  .tools .select{padding-inline:10px;gap:7px}
+  .report-actions button{padding-inline:7px}
+  .tools .primary,.tools .secondary{padding-inline:13px}
+}
+.select,.secondary,.primary,.filter{font-size:1rem;min-height:44px;font-weight:660}
+.select,.secondary,.chips button{color:var(--secondary-text);background:var(--field);border-color:var(--edge)}
+.select:hover,.secondary:hover,.chips button:hover{border-color:var(--accent);background:var(--hover);color:var(--active)}
+.select svg{color:var(--muted)}
+#ask{gap:13px;padding:10px 12px 10px 18px}
+#ask input{font-size:1.125rem;font-weight:500}
+#ask button{height:40px;width:40px}
+.ask{margin-bottom:20px}
+.chips{gap:8px;margin-top:12px}
+.chips button,.coffee .chips button{font-size:.9375rem;font-weight:600;min-height:36px;padding:5px 13px;border-radius:20px}
+.chips button{color:var(--secondary-text)}
+.cards,.panels{gap:16px}
+.kpi{gap:8px;padding:17px 18px}
+.kpi .label,.coffee .kpi .label{font-size:1rem;line-height:1.25;font-weight:600;color:var(--secondary-text)}
+.kpi strong{font-size:clamp(1.5625rem,2vw,2.125rem);line-height:1.26;letter-spacing:-.02em}
+.kpi strong small{color:var(--secondary-text)}
+.under{font-size:1rem;min-height:22px;gap:7px;line-height:1.4}
+.kpi .under small,.coffee .kpi .under small,body .coffee .kpi .under small{display:inline;font-size:.875rem}
+.delta,.rank .delta{font-size:.9375rem;align-items:center}
+.kpi .mini,.coffee .kpi .mini,.coffee .kpi:first-child .mini{width:28%;height:32px;bottom:calc(50% - 16px)}
+.coffee .kpi:first-child .mini{bottom:15%;width:26%}
+.airport .cards .kpi .mini{height:44%;width:31%;bottom:22%}
+.kpi:hover,.kpi.selected{border-color:var(--ink);box-shadow:inset 0 0 0 .4px var(--ink)}
+.panels{margin:17px 0;grid-template-columns:minmax(0,1.66fr) minmax(365px,1fr)}
+.ranking,.chart{padding:20px}
+.ranking .top,.chart .top{flex-wrap:wrap;row-gap:12px}
+.chart{display:flex;flex-direction:column}
+.tabs,.switch,pre{background:var(--surface-alt)}
+.tabs{padding:4px;gap:1px}
+.tabs button,.switch button{color:var(--secondary-text);width:auto;height:auto;min-height:36px;padding:5px 11px;font-size:.9375rem;font-weight:680;white-space:nowrap}
+.switch button{padding-inline:6px;min-height:38px}
+.tabs .on,.switch button[aria-pressed=true]{color:var(--active);background:var(--soft)}
+.legend{gap:12px 22px;flex-wrap:wrap;margin:15px 0 12px;font-size:.9375rem;color:var(--secondary-text)}
+.legend span+span:before{border-color:var(--chart-secondary)}
+.airport #chart table button{color:var(--accent)}
+.breakdown,.rank,.airport .factor p{font-size:1rem}
+.rank{padding-block:5px}
+.rank div{flex-wrap:wrap;gap:4px 10px}
+.rows{height:auto;gap:6px;flex:1}
+.ranking{display:flex;flex-direction:column}
+.split{gap:15px}
+.breakdown{gap:14px}
+.breakdown span,.airport .factor p{color:var(--secondary-text)}
+.airport .factor p b{color:var(--text)}
+.sum{font-size:1rem}
+.openDetail{font-weight:710;background:var(--soft);border:1px solid transparent;color:var(--active);min-height:43px;justify-content:center;border-radius:10px;font-size:1rem}
+.openDetail:hover{border-color:var(--accent)}
+.insight p,.library p,dialog p,.answer,.line,.choice,details,.modal-body{font-size:1rem;line-height:1.55}
+.insight p,.library p,dialog p,.audit-contributions>div,.audit-fields>div{color:var(--secondary-text)}
+.insight .secondary{min-height:42px}
+.insight div{min-width:0}
+dialog{width:min(94vw,540px)}
+dialog.wide{width:min(94vw,660px)}
+dialog h2{font-size:1.35rem}
+.modal-close{width:40px;height:40px}
+.modal-note,.audit-result{color:var(--text)}
+.modal-body .choice small,.audit-label span,.audit-base,.audit-value b,.audit-value .delta,table,.audit-body h3,.modal-body .choice small{font-size:.9375rem}
+.audit-label span,.audit-base{color:var(--muted)}
+.audit-contributions>div:last-child,#save input{font-size:1rem}
+.audit-fields>div,.audit-contributions>div{flex-wrap:wrap}
+.audit-fields dd,.audit-contributions b{margin-left:auto}
+.audit-section summary{min-height:52px}
+#options,#options .year,#options .prior-month [role=option]{font-size:1rem}
+#options [role=option]{min-height:44px}
+#options .months [role=option]{font-size:.9375rem;min-height:43px}
+#options [role=option] small{font-size:.875rem}
+#options[data-field=source]{width:285px}
+#options[data-field=month]{width:388px}
+#options[data-field=compare]{width:272px}
+#options[data-field=city],#options[data-field=group]{width:242px}
+@media(min-width:901px) and (max-width:1260px){
+  :root{--side:222px}
+  aside{padding-inline:10px}
+  aside button{gap:9px;padding-inline:10px}
+  .brand{padding-inline:8px}
+}
+@media(max-width:1040px){
+  .tabs button,.switch button{font-size:.875rem}
+  .ranking .select{min-height:38px;font-size:.875rem}
+}
+@media(max-width:760px){
+  #ask{gap:8px}
+  #ask input{font-size:1rem}
+  .chips button,.coffee .chips button{flex-shrink:0}
+  .insight p,.library p{font-size:.9375rem}
+  .under,.delta,.rank .delta{font-size:.875rem}
+  #chart table{font-size:.875rem}
+}
+@media(max-width:620px){
+  .modal-body .choice{padding:10px;gap:9px}
+  .modal-body,.choice,dialog p,details,.line{font-size:.9375rem}
+  .modal-body .choice small{font-size:.875rem}
+  .modal-body .line.choice{align-items:flex-start}
+}
+
+/* Light surfaces share the same type scale and layout. */
+[data-theme=light] .card{box-shadow:0 2px 6px #07375408}
+[data-theme=light] .kpi:is(.selected,:hover){background:linear-gradient(115deg,color-mix(in srgb,var(--ink) 7%,var(--surface)),var(--surface));border-color:var(--ink);box-shadow:0 0 0 .45px var(--ink)}
+[data-theme=light] #ask input::placeholder,[data-theme=light] kbd{color:var(--muted)}
+[data-theme=light] .tabs .on,[data-theme=light] .switch button[aria-pressed=true]{color:var(--active);background:var(--surface);box-shadow:0 1px 5px #103e5421}
+[data-theme=light] .search-result{color:var(--accent)}
+[data-theme=light] .insight button:hover{border-color:var(--accent)}
+[data-theme=light] dialog::backdrop,[data-theme=light] #shade{background:#051e305c}
+[data-theme=light] .modal-close,[data-theme=light] .modal-body .choice,[data-theme=light] .modal-body>.scroll th{background:var(--surface-alt);color:var(--text)}
+[data-theme=light] .modal-close:hover,[data-theme=light] .modal-body .choice:is(:hover,[aria-pressed=true]){background:var(--soft);border-color:var(--ink);color:var(--active)}
+[data-theme=light] .audit-contributions>div:last-child{border-color:var(--edge)}
+@media(min-width:1041px) and (max-width:1350px){
+  body:not(.coffee):not(.airport) .kpi:first-child .mini{bottom:11%;height:26px;width:25%}
+}

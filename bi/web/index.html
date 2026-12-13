@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM · Обзор продаж</title>
+<link rel="icon" href="/prism-app.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/night.css">
+<link rel="stylesheet" href="/menus.css">
+<link rel="stylesheet" href="/reading.css">
+<link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/guide.css">
+<script>
+  const previewTheme=new URLSearchParams(location.search).get('theme')
+  if(['light','dark'].includes(previewTheme)){
+    localStorage.setItem('prism.theme',previewTheme)
+    history.replaceState(null,'',location.pathname+location.hash)
+  }
+  document.documentElement.dataset.theme=localStorage.getItem('prism.theme')||'light'
+</script>
+<script defer src="/vendor/echarts.js"></script>
+<script defer src="/vendor/lucide.js"></script>
+<script defer src="/coffee.js"></script>
+<script defer src="/airport.js"></script>
+<script defer src="/menus.js"></script>
+<script defer src="/guide.js"></script>
+<script defer src="/layout.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><img src="/prism-app.svg" alt="">PRISM</div>
+  <nav>
+    <button class="active" data-do="home"><i data-lucide="layout-dashboard"></i> Обзор</button>
+    <button data-do="reports"><i data-lucide="files"></i> Мои отчёты <small id="count"></small></button>
+    <button data-do="history"><i data-lucide="history"></i> История</button>
+  </nav>
+  <section class="pinned" id="recent"></section>
+  <div class="foot">
+    <button data-do="theme"><i data-lucide="sun-moon"></i><span id="themeName">Тёмная тема</span></button>
+  </div>
+</aside>
+<div id="shade" data-do="menu"></div>
+<main>
+  <div id="content">
+    <div class="heading" hidden>
+      <div class="page-title">
+        <button id="open-menu" data-do="menu" aria-controls="side" aria-expanded="false">Меню</button>
+        <h1></h1>
+      </div>
+      <div class="tools" role="group" aria-label="Настройки и действия отчёта">
+        <div class="filters">
+          <div id="workspace"></div>
+          <div id="period"></div>
+        </div>
+        <div class="report-actions">
+          <button class="demo-start" data-do="startGuide" aria-controls="guide" aria-expanded="false">Пройти демо</button>
+          <button class="more-actions" aria-expanded="false" aria-controls="extra-actions">Ещё</button>
+          <div id="extra-actions">
+            <button class="profile-button" data-do="user" aria-label="Демо-профили"><span id="profileName">Демо-профили</span></button>
+            <button class="audit" data-do="audit">Как рассчитано?</button>
+            <button class="primary" data-do="save">Сохранить отчёт</button>
+          </div>
+        </div>
+        <button class="secondary" data-do="home" hidden>К обзору</button>
+      </div>
+    </div>
+    <section id="report"><p>Загружаем витрину продаж…</p></section>
+  </div>
+</main>
+<div id="options" role="listbox" hidden></div>
+<dialog id="modal"></dialog>
+<section id="guide" aria-label="Знакомство с PRISM" hidden></section>
+<div id="toast" role="status"></div>
+</body></html>

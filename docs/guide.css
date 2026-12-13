@@ -1,0 +1,55 @@
+/* A transparent window around the live control. Other actions stay available. */
+body>#guide{
+  position:fixed;z-index:10;pointer-events:none;
+  border-radius:14px;outline:3px solid var(--ink);outline-offset:3px;
+  box-shadow:0 0 0 6px var(--surface),0 0 0 200vmax #031f32a3
+}
+body:has(>#guide:not([hidden])) :is(.answer,.ask){animation:none}
+body>#guide .guide-tip{
+  position:absolute;top:calc(100% + 22px);width:min(330px,100vw - 24px);
+  pointer-events:auto;box-shadow:0 14px 40px #031f3238
+}
+.guide-tip{padding:14px 20px 20px;border-radius:18px;background:var(--surface);color:var(--text)}
+body>#guide.above .guide-tip{top:auto;bottom:calc(100% + 22px)}
+body>#guide .guide-tip::before{
+  content:"";position:absolute;top:-7px;left:var(--pointer);
+  width:16px;height:16px;background:inherit;transform:translateX(-50%) rotate(45deg)
+}
+body>#guide.above .guide-tip::before{top:auto;bottom:-7px}
+.guide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:12px}
+.guide-top span{font-size:.9375rem;color:var(--accent);font-weight:750}
+.guide-top button{font-size:.9375rem;color:var(--secondary-text);padding:6px 10px;margin-right:-10px;border-radius:9px}
+.guide-top button:hover{background:var(--hover);color:var(--active)}
+.guide-tip h2{font-size:1.1875rem;line-height:1.28;text-wrap:pretty;margin:0}
+.guide-actions{display:grid;grid-template-columns:1.12fr 1fr;gap:8px;margin-top:14px}
+.guide-actions button{
+  background:var(--soft);color:var(--active);font-size:.9375rem;font-weight:700;
+  padding:7px;min-height:44px;line-height:1.2;border-radius:10px
+}
+.guide-actions button:hover{background:var(--hover)}
+.guide-actions .guide-next{background:var(--blue-button);color:var(--paper)}
+.guide-actions .guide-next:hover{background:var(--blue-hover)}
+#modal #guide{margin:0 0 14px}
+#modal #guide .guide-tip{padding:10px 16px 16px;background:var(--soft);border-radius:13px}
+#modal #guide~.modal-note,#modal #guide~.modal-note+p{display:none}
+#modal button.guided{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);background:var(--soft)}
+#modal button.guided:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.chips .guided{background:var(--soft);color:var(--active)}
+@media(prefers-reduced-motion:no-preference){
+  .guide-tip{animation:rise .19s ease-out}
+}
+/* Reserve space for both actions on short screens. */
+@media(max-height:650px){
+  .answer.guided{scroll-margin-bottom:144px}
+}
+@media(max-height:520px){
+  .chips .guided,.tools .guided{scroll-margin-bottom:86px}
+  .guide-tip,#modal #guide .guide-tip{padding:7px 14px 11px}
+  .guide-top{margin:0}
+  .guide-tip h2{font-size:1.04rem}
+  .guide-actions{margin-top:8px}
+  .guide-actions button{min-height:40px}
+  #modal:has(#guide) .modal-heading{padding-block:7px}
+  #modal #guide{margin-bottom:10px}
+  #modal #guide~.choice{padding-block:8px}
+}
